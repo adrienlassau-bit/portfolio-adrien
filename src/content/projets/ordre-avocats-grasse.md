@@ -11,7 +11,7 @@ medias:
     href: "https://www.instagram.com/p/DgADX0zo6iB/"
     plateforme: Instagram
     nature: "Couverture d'événement"
-    date: "Novembre 2026"
+    date: "2026"
     vues: "638"
     unite: abonnés
 ordre: -5
