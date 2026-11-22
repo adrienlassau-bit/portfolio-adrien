@@ -1675,6 +1675,10 @@ h3 {
   /* cartes de même hauteur dans la rangée (Travaux aligne en haut) */
   align-items: stretch;
   gap: 14px;
+  /* marge haute pour que la carte, en montant au survol, ne soit pas
+     rognée par le défilement horizontal du carrousel */
+  padding-top: 6px;
+  margin-top: -6px;
 }
 .avis__card {
   flex: none;
@@ -1687,6 +1691,31 @@ h3 {
   border: 1px solid var(--line-strong);
   padding: 18px 16px;
   user-select: none;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.25s var(--ease);
+}
+/* Même effet au survol que Travaux récents / Agence EARLY : liseré et nom
+   en rouge, légère montée de la carte, fond qui s'éclaircit. */
+@media (hover: hover) {
+  .avis__card:hover {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-4px);
+  }
+  .avis__card:hover .avis__name {
+    color: var(--accent);
+  }
+  .avis__card:hover .avis__author {
+    border-top-color: var(--accent);
+  }
+}
+.avis__name {
+  transition: color 0.22s ease;
+}
+.avis__author {
+  transition: border-color 0.18s ease;
 }
 .avis__text {
   margin: 0;
