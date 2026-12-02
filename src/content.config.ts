@@ -75,6 +75,7 @@ const offres = defineCollection({
     description: z.string(),
     prix: z.string(), // ex. "150 € / jour" · "forfait — sur devis"
     condition: z.string().default(''), // ex. "DEVIS SOUS 24 H"
+    visuel: z.string().optional(), // clé d'une image (voir Offre.astro) → carte pleine largeur
     ordre: z.number().default(0),
   }),
 });

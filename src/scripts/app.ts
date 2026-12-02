@@ -555,3 +555,35 @@ if (form && statusEl) {
   });
 }
 
+/* --------------------------------------------------------------------------
+   Offre drone — le drone vole en continu tant que la souris reste sur la
+   carte. À la sortie, on fige la position courante puis on la relâche pour
+   que la transition CSS le ramène en douceur (sans saut).
+   -------------------------------------------------------------------------- */
+document.querySelectorAll<HTMLElement>('.offer--wide').forEach((card) => {
+  const img = card.querySelector<HTMLElement>('.offer__img');
+  if (!img) return;
+  // écrans tactiles : le drone plane en continu via le CSS, rien à piloter ici
+  if (window.matchMedia('(hover: none)').matches) return;
+
+  const start = () => card.classList.add('is-flying');
+  const stop = () => {
+    if (!card.classList.contains('is-flying')) return;
+    const frozen = getComputedStyle(img);
+    img.style.transform = frozen.transform;
+    img.style.filter = frozen.filter;
+    card.classList.remove('is-flying');
+    void img.offsetWidth; // applique la position figée avant de la relâcher
+    img.style.transform = '';
+    img.style.filter = '';
+  };
+
+  card.addEventListener('pointerenter', (e) => {
+    if (e.pointerType === 'mouse') start();
+  });
+  card.addEventListener('pointerleave', (e) => {
+    if (e.pointerType === 'mouse') stop();
+  });
+  card.addEventListener('focusin', start);
+  card.addEventListener('focusout', stop);
+});

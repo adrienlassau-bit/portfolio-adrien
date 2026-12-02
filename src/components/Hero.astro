@@ -42,7 +42,10 @@ const heroPhoto = { src: filming, alt: 'Adrien Lassau en tournage, stabilisateur
   </div>
 
   <div class="wrap hero__inner">
-    <p class="hero__lede">{lede}</p>
+    <div class="hero__intro">
+      <p class="hero__lede">{lede}</p>
+      <a href="#offre" class="pill pill--accent hero__services rippling">Découvrir mes services</a>
+    </div>
     <h1 class="hero__name" set:html={site.nom.replace(' ', '<br>')} />
   </div>
 </section>

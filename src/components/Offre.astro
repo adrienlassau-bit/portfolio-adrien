@@ -1,6 +1,15 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
 import SectionHead from './SectionHead.astro';
 import { getOffres } from '@/lib/content';
+import djiMini2 from '@/assets/offres/dji-mini-2.png';
+
+// Offres avec un visuel (clé `visuel` dans le .md) : carte pleine largeur.
+const visuels: Record<string, { img: ImageMetadata; alt: string }> = {
+  'dji-mini-2': { img: djiMini2, alt: 'Drone DJI Mini 2' },
+};
+
 const offres = await getOffres();
 ---
 
@@ -10,19 +19,40 @@ const offres = await getOffres();
 
     <div class="offers reveal" data-stagger="70">
       {
-        offres.map((o, i) => (
-          <a href="#contact" class="offer rippling" aria-label={`Demander un devis — ${o.data.titre}`}>
-            <p class="offer__kicker">Offre {String(i + 1).padStart(2, '0')}</p>
-            <h3 class="offer__title">{o.data.titre}</h3>
-            <p class="offer__desc">{o.data.description}</p>
-            <div class="offer__foot">
-              <span class="offer__price">{o.data.prix}</span>
-              {o.data.condition && (
-                <span class="offer__cond">{o.data.condition.toUpperCase()}</span>
+        offres.map((o, i) => {
+          const visuel = o.data.visuel ? visuels[o.data.visuel] : undefined;
+          return (
+            <a
+              href="#contact"
+              class:list={['offer', 'rippling', { 'offer--wide': Boolean(visuel) }]}
+              aria-label={`Demander un devis — ${o.data.titre}`}
+            >
+              <p class="offer__kicker">Offre {String(i + 1).padStart(2, '0')}</p>
+              <h3 class="offer__title">{o.data.titre}</h3>
+              <p class="offer__desc">{o.data.description}</p>
+              {visuel && (
+                <div class="offer__visual">
+                  <Picture
+                    src={visuel.img}
+                    alt={visuel.alt}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="png"
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 768px) 45vw, 90vw"
+                    loading="lazy"
+                    class="offer__img"
+                  />
+                </div>
               )}
-            </div>
-          </a>
-        ))
+              <div class="offer__foot">
+                <span class="offer__price">{o.data.prix}</span>
+                {o.data.condition && (
+                  <span class="offer__cond">{o.data.condition.toUpperCase()}</span>
+                )}
+              </div>
+            </a>
+          );
+        })
       }
     </div>
   </div>
