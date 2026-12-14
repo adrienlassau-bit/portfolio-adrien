@@ -25,7 +25,7 @@ medias:
     vues: "27 K"
     unite: abonnés
     credit: "3,72 M vues cumulées sur l'ensemble des vidéos"
-ordre: -1
+ordre: 0
 featured: true
 ---
 
