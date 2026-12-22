@@ -587,3 +587,33 @@ document.querySelectorAll<HTMLElement>('.offer--wide').forEach((card) => {
   card.addEventListener('focusin', start);
   card.addEventListener('focusout', stop);
 });
+
+/* Rubrique repliable « Agence EARLY » : la liste se déroule et s'enroule */
+const early = document.querySelector<HTMLDetailsElement>('details.early');
+const earlySummary = early?.querySelector('summary');
+const earlyBody = early?.querySelector<HTMLElement>('.early__body');
+if (early && earlySummary && earlyBody) {
+  let anim: Animation | undefined;
+  earlySummary.addEventListener('click', (ev) => {
+    // mouvement réduit : ouverture/fermeture natives, sans animation
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    ev.preventDefault();
+    const opening = !early.open || early.classList.contains('is-closing');
+    // hauteur actuelle, lue avant d'annuler une animation en cours
+    const from = early.open ? earlyBody.offsetHeight : 0;
+    anim?.cancel();
+    early.open = true;
+    early.classList.toggle('is-closing', !opening);
+    const to = opening ? earlyBody.scrollHeight : 0;
+    const current = earlyBody.animate(
+      { height: [`${from}px`, `${to}px`] },
+      { duration: 600, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' },
+    );
+    anim = current;
+    current.onfinish = () => {
+      if (!opening) early.open = false;
+      early.classList.remove('is-closing');
+      current.cancel();
+    };
+  });
+}

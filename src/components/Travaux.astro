@@ -123,26 +123,34 @@ const earlyHref = 'https://www.instagram.com/early.fr/';
 
     {
       earlyCards.length > 0 && (
-        <div class="early reveal" data-stagger="40">
-          <a href={earlyHref} target="_blank" rel="noopener" class="early__head rippling">
+        <details class="early reveal">
+          <summary class="early__head rippling">
             <span class="early__label">{earlyCards[0].groupe}</span>
             {earlyCards[0].date && <span class="early__date">{earlyCards[0].date}</span>}
-            <span class="early__arrow" aria-hidden="true">↗</span>
-          </a>
-          <p class="early__note">Comptes Instagram gérés lors de mon passage en agence.</p>
-          <ul class="early__list">
-            {earlyCards.map((c) => (
-              <li>
-                <a href={c.href} target="_blank" rel="noopener" class="early__row rippling">
-                  <span class="early__name">{c.client}</span>
-                  <span class="early__count">
-                    {c.vues} {c.unite}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+            <span class="early__total">{earlyCards.length} comptes</span>
+            <span class="early__toggle" aria-hidden="true"><span>↓</span></span>
+          </summary>
+          <div class="early__body">
+            <p class="early__note">
+              Comptes Instagram gérés lors de mon passage en agence.{' '}
+              <a href={earlyHref} target="_blank" rel="noopener" class="early__agency">
+                Voir l'agence ↗
+              </a>
+            </p>
+            <ul class="early__list">
+              {earlyCards.map((c, i) => (
+                <li style={`--i: ${i}`}>
+                  <a href={c.href} target="_blank" rel="noopener" class="early__row rippling">
+                    <span class="early__name">{c.client}</span>
+                    <span class="early__count">
+                      {c.vues} {c.unite}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
       )
     }
   </div>
