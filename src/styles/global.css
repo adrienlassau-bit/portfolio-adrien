@@ -1919,3 +1919,80 @@ h3 {
     font-size: 11px;
   }
 }
+
+/* Attestation télépilote A1/A3, sous les offres */
+.cert {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+  border: 1px solid var(--line-strong);
+  padding: 18px 16px;
+}
+.cert__badges {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cert__badge {
+  display: flex;
+  align-items: flex-end;
+  width: 56px;
+  height: 56px;
+  padding: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1;
+  /* coin supérieur droit coupé */
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+.cert__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.cert__desc {
+  margin-top: 8px;
+  max-width: 54ch;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.68);
+}
+.cert__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+@media (min-width: 768px) {
+  .cert {
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    margin-top: 16px;
+    padding: 22px 24px;
+  }
+  .cert__body {
+    flex: 1;
+  }
+  .cert__desc {
+    font-size: 12px;
+  }
+  .cert__meta {
+    flex-direction: column;
+    text-align: right;
+  }
+}
